@@ -19,171 +19,159 @@
  * - error: Error message saat operasi gagal
  */
 
-import { useEffect, useState } from 'react';
-import './App.css';
-import { BarangForm } from './components/BarangForm';
-import { BarangList } from './components/BarangList';
-import { Barang } from './models/Barang';
-import { addBarang, deleteBarang, getAllBarang, updateBarang } from './services/supabaseClient';
+import { useEffect, useState } from 'react'; // Import React hooks untuk state & lifecycle
+import './App.css'; // Import styling component ini
+import { BarangForm } from './components/BarangForm'; // Reusable component untuk form
+import { BarangList } from './components/BarangList'; // Reusable component untuk list barang
+import { Barang } from './models/Barang'; // Import class model dengan validasi
+import { addBarang, deleteBarang, getAllBarang, updateBarang } from './services/supabaseClient'; // Service untuk CRUD ke Supabase
 
 function App() {
-  const [barangList, setBarangList] = useState([]);
-  const [selectedBarang, setSelectedBarang] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isDeletingId, setIsDeletingId] = useState(null);
-  const [error, setError] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(null);
+  // STATE MANAGEMENT (penyimpanan data di component)
+  const [barangList, setBarangList] = useState([]); // Daftar semua barang dari database
+  const [selectedBarang, setSelectedBarang] = useState(null); // Barang yang sedang di-edit (null = mode tambah)
+  const [isLoading, setIsLoading] = useState(true); // Loading state saat fetch data
+  const [isDeletingId, setIsDeletingId] = useState(null); // ID barang yang sedang dihapus (untuk loading button)
+  const [error, setError] = useState(null); // Pesan error jika operasi gagal
+  const [successMessage, setSuccessMessage] = useState(null); // Pesan sukses setelah operasi berhasil
 
-  /**
-   * Fetch semua data barang dari database saat component mount
-   */
+  // LIFECYCLE HOOK: Jalankan saat component pertama kali mount
+  // Dependency array kosong [] = hanya run 1x, tidak run lagi
   useEffect(() => {
-    fetchBarangList();
-  }, []);
+    fetchBarangList(); // Fetch semua barang dari Supabase saat app start
+  }, []); // Empty dependency = run once on mount
 
-  /**
-   * Clear success message setelah 3 detik
-   */
+  // Otomatis hapus success message setelah 3 detik
+  // Dependency [successMessage] = run setiap kali successMessage berubah
   useEffect(() => {
     if (successMessage) {
-      const timer = setTimeout(() => setSuccessMessage(null), 3000);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(() => setSuccessMessage(null), 3000); // Tunggu 3 detik, kemudian clear
+      return () => clearTimeout(timer); // Cleanup: batalkan timer jika component unmount
     }
-  }, [successMessage]);
+  }, [successMessage]); // Run ulang setiap kali successMessage berubah
 
-  /**
-   * Mengambil semua data barang dari Supabase
-   */
+  // FUNGSI 1: Fetch semua barang dari Supabase database
   const fetchBarangList = async () => {
     try {
-      setIsLoading(true);
-      setError(null);
-      const data = await getAllBarang();
-      setBarangList(data);
+      setIsLoading(true); // Mulai loading (show loading message)
+      setError(null); // Clear error lama
+      const data = await getAllBarang(); // Service call ke Supabase -> SELECT * FROM barang
+      setBarangList(data); // Simpan hasil ke state barangList
     } catch (err) {
-      console.error('Error fetching barang list:', err);
-      setError(err.message || 'Gagal mengambil data barang');
+      console.error('Error fetching barang list:', err); // Log error untuk debug
+      setError(err.message || 'Gagal mengambil data barang'); // Tampilkan error message
     } finally {
-      setIsLoading(false);
+      setIsLoading(false); // Selesai loading, hide loading message
     }
   };
 
-  /**
-   * Handle form submit untuk tambah atau update barang
-   * @param {object} formData - Data dari form {nama, harga, stok}
-   */
+  // FUNGSI 2: Handle submit form - CREATE barang baru ATAU UPDATE barang lama
   const handleFormSubmit = async (formData) => {
+    // formData dari BarangForm component = {nama, harga, stok, satuan}
     try {
-      setError(null);
+      setError(null); // Clear error lama
 
       if (selectedBarang) {
-        // Mode UPDATE
-        const updatedBarang = await updateBarang(selectedBarang.id, formData);
+        // MODE UPDATE: ada barang yang dipilih (sedang di-edit)
+        const updatedBarang = await updateBarang(selectedBarang.id, formData); // UPDATE database
         
-        // Update barangList dengan data yang sudah di-update
+        // Update state barangList: ganti barang lama dengan data baru
         setBarangList(prevList =>
           prevList.map(item =>
-            item.id === selectedBarang.id ? updatedBarang : item
+            item.id === selectedBarang.id ? updatedBarang : item // Ganti jika ID sama, skip jika tidak
           )
         );
 
-        setSuccessMessage(`✓ Barang "${formData.nama}" berhasil diperbarui`);
-        setSelectedBarang(null);
+        setSuccessMessage(`✓ Barang "${formData.nama}" berhasil diperbarui`); // Show success
+        setSelectedBarang(null); // Clear mode edit (form jadi kosong lagi)
       } else {
-        // Mode CREATE
-        const newBarang = new Barang(formData.nama, formData.harga, formData.stok);
-        const createdBarang = await addBarang(newBarang);
+        // MODE CREATE: tidak ada barang terpilih (tambah barang baru)
+        const newBarang = new Barang(formData.nama, formData.harga, formData.stok); // Buat object baru (dari model dengan validasi)
+        const createdBarang = await addBarang(newBarang); // INSERT ke database Supabase
         
-        // Tambah ke barangList
+        // Tambah barang baru ke awal list (newest first)
         setBarangList(prevList => [createdBarang, ...prevList]);
         
-        setSuccessMessage(`✓ Barang "${formData.nama}" berhasil ditambahkan`);
+        setSuccessMessage(`✓ Barang "${formData.nama}" berhasil ditambahkan`); // Show success
       }
     } catch (err) {
-      console.error('Error submitting form:', err);
-      setError(err.message || 'Gagal menyimpan barang');
+      console.error('Error submitting form:', err); // Log error untuk debug
+      setError(err.message || 'Gagal menyimpan barang'); // Show error message
     }
   };
 
-  /**
-   * Handle edit barang
-   * @param {Barang} barang - Barang yang akan di-edit
-   */
+  // FUNGSI 3: Handle klik edit - masukkan data barang ke form untuk di-edit
   const handleEdit = (barang) => {
-    setSelectedBarang(barang);
-    setError(null);
-    // Scroll ke atas untuk fokus ke form
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // barang = data dari BarangItem component saat user klik "✎ Edit"
+    setSelectedBarang(barang); // Set barang yang dipilih (untuk disable form saat edit)
+    setError(null); // Clear error message
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll ke atas agar form terlihat
   };
 
-  /**
-   * Handle cancel edit
-   */
+  // FUNGSI 4: Handle batal edit - clear selectedBarang agar form kosong
   const handleCancelEdit = () => {
-    setSelectedBarang(null);
-    setError(null);
+    setSelectedBarang(null); // Clear selectedBarang (mode edit off -> mode tambah on)
+    setError(null); // Clear error message
   };
 
-  /**
-   * Handle delete barang
-   * @param {number} id - ID barang yang akan dihapus
-   */
+  // FUNGSI 5: Handle delete - hapus barang dari database dan list
   const handleDelete = async (id) => {
+    // id = ID barang yang akan dihapus (dari BarangItem component)
     try {
-      setError(null);
-      setIsDeletingId(id);
+      setError(null); // Clear error lama
+      setIsDeletingId(id); // Set loading state (button akan show "Deleting...")
 
-      // Cari nama barang untuk success message
-      const barangToDelete = barangList.find(b => b.id === id);
-      const barangName = barangToDelete?.nama || 'Barang';
+      // Cari nama barang untuk pesan sukses (opsional, hanya untuk UX)
+      const barangToDelete = barangList.find(b => b.id === id); // Cari barang dengan ID ini
+      const barangName = barangToDelete?.nama || 'Barang'; // Ambil nama atau fallback "Barang"
 
-      // Delete dari database
-      await deleteBarang(id);
+      // DELETE dari database Supabase
+      await deleteBarang(id); // Service call -> DELETE FROM barang WHERE id=?
 
-      // Hapus dari barangList
-      setBarangList(prevList => prevList.filter(item => item.id !== id));
+      // Update state: hapus barang dari list
+      setBarangList(prevList => prevList.filter(item => item.id !== id)); // Filter = keep semua except yang dihapus
 
-      // Jika barang yang dihapus adalah yang sedang di-edit, clear selection
+      // Jika barang yang dihapus sedang di-edit, clear form
       if (selectedBarang?.id === id) {
-        setSelectedBarang(null);
+        setSelectedBarang(null); // Clear form
       }
 
-      setSuccessMessage(`✓ Barang "${barangName}" berhasil dihapus`);
+      setSuccessMessage(`✓ Barang "${barangName}" berhasil dihapus`); // Show success
     } catch (err) {
-      console.error('Error deleting barang:', err);
-      setError(err.message || 'Gagal menghapus barang');
+      console.error('Error deleting barang:', err); // Log untuk debug
+      setError(err.message || 'Gagal menghapus barang'); // Show error
     } finally {
-      setIsDeletingId(null);
+      setIsDeletingId(null); // Clear loading state (button kembali normal)
     }
   };
 
   return (
     <div className="app-container">
-      {/* Header */}
+      {/* HEADER SECTION: Judul aplikasi */}
       <header className="app-header">
         <div className="header-content">
           <h1>Manajemen Barang Toko</h1>
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* MAIN CONTENT AREA */}
       <main className="app-main">
         <div className="content-wrapper">
-          {/* Error Message */}
+          {/* ERROR MESSAGE: Tampilkan error jika ada error state */}
           {error && (
             <div className="alert alert-error">
               <span className="alert-icon">❌</span>
               <span className="alert-message">{error}</span>
               <button
                 className="alert-close"
-                onClick={() => setError(null)}
+                onClick={() => setError(null)} // Clear error saat user klik X
               >
                 ✕
               </button>
             </div>
           )}
 
-          {/* Success Message */}
+          {/* SUCCESS MESSAGE: Tampilkan success jika ada successMessage state */}
           {successMessage && (
             <div className="alert alert-success">
               <span className="alert-icon">✓</span>
@@ -191,13 +179,14 @@ function App() {
             </div>
           )}
 
-          {/* Form Section */}
+          {/* FORM SECTION: Reusable component BarangForm untuk CREATE/UPDATE */}
           <section className="form-section">
             <BarangForm
-              onSubmit={handleFormSubmit}
-              initialData={selectedBarang}
-              isLoading={isLoading}
+              onSubmit={handleFormSubmit} // Callback: pass data form ke App saat submit
+              initialData={selectedBarang} // Props: pass barang untuk di-edit (null = mode tambah)
+              isLoading={isLoading} // Props: pass loading state untuk disable form saat fetch
             />
+            {/* Tombol Batal Edit: hanya tampil saat mode edit (selectedBarang !== null) */}
             {selectedBarang && (
               <button className="cancel-edit-button" onClick={handleCancelEdit}>
                 ← Batal Edit
@@ -205,20 +194,20 @@ function App() {
             )}
           </section>
 
-          {/* List Section */}
+          {/* LIST SECTION: Reusable component BarangList untuk tampilkan daftar barang */}
           <section className="list-section">
             <BarangList
-              barangList={barangList}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-              isLoading={isLoading}
-              isDeletingId={isDeletingId}
+              barangList={barangList} // Props: pass daftar barang dari state
+              onEdit={handleEdit} // Props: callback saat user klik edit (pass fungsi)
+              onDelete={handleDelete} // Props: callback saat user klik delete (pass fungsi)
+              isLoading={isLoading} // Props: pass loading state untuk tampilkan loading message
+              isDeletingId={isDeletingId} // Props: pass ID barang yang sedang dihapus (untuk loading button)
             />
           </section>
         </div>
       </main>
 
-      {/* Footer */}
+      {/* FOOTER SECTION: Copyright */}
       <footer className="app-footer">
         <p>© 2024 Manajemen Barang Toko</p>
       </footer>
@@ -226,4 +215,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; // Export component agar bisa di-import di file lain
