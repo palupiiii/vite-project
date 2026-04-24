@@ -11,35 +11,39 @@ Aplikasi CRUD (Create, Read, Update, Delete) menggunakan:
 - **Architecture**: Component-based dengan OOP
 
 Fitur utama:
-- Tambah barang baru
-- Lihat semua barang
-- Edit data barang
-- Hapus barang
-- Format harga otomatis (Rupiah)
-- Status stok real-time
-- Dashboard summary
+- 🔐 **Login System** - Akun user dikelola oleh admin
+- ➕ Tambah barang baru
+- 👁️ Lihat semua barang
+- ✏️ Edit data barang
+- 🗑️ Hapus barang
+- 💰 Format harga otomatis (Rupiah)
+- 📊 Status stok real-time
+- 📈 Dashboard summary dengan statistik
 
 ---
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Setup Supabase
+Ikuti panduan lengkap di **SUPABASE_SETUP.md** untuk:
+- Membuat project Supabase
+- Mendapatkan credentials
+- Membuat akun user (admin)
+
+### 2. Install Dependencies
 ```bash
 npm install
 npm install @supabase/supabase-js
 ```
-
-### 2. Setup Supabase
-- Buat project di [supabase.com](https://supabase.com)
-- Jalankan SQL untuk membuat tabel (lihat SETUP_GUIDE.md)
-- Copy credentials ke `.env.local`
 
 ### 3. Jalankan Aplikasi
 ```bash
 npm run dev
 ```
 
-Buka `http://localhost:5173` di browser
+Buka `http://localhost:5173` → Login dengan akun yang sudah dibuat di Supabase
+
+**🔑 Tutorial lengkap setup**: Lihat **SUPABASE_SETUP.md**
 
 ---
 
@@ -48,6 +52,8 @@ Buka `http://localhost:5173` di browser
 ```
 src/
 ├── components/              # React components
+│   ├── Login.jsx           # Login page - Email & password form
+│   ├── Login.css           # Login styling
 │   ├── BarangForm.jsx      # Form untuk add/edit
 │   ├── BarangForm.css
 │   ├── BarangList.jsx      # Container list & summary
@@ -57,15 +63,17 @@ src/
 ├── models/
 │   └── Barang.js           # Class model dengan OOP
 ├── services/
-│   └── supabaseClient.js   # Database operations
-├── App.jsx                 # Main orchestrator component
+│   ├── supabaseClient.js   # Database operations (CRUD)
+│   └── authService.js      # Authentication operations (Login/Logout)
+├── App.jsx                 # Main orchestrator component dengan auth state
 ├── App.css                 # Global styles
 ├── index.css               # Base styles
 └── main.jsx                # Entry point
 
+.env.local                  # Environment variables (JANGAN COMMIT!)
 .env.local.example          # Template environment
-DOKUMENTASI.md              # Full documentation
-SETUP_GUIDE.md             # Step-by-step setup
+SUPABASE_SETUP.md          # Setup & user creation guide
+DOKUMENTASI.md             # Full documentation
 ALUR_DATA.md               # Data flow diagrams
 README.md                  # File ini
 ```
@@ -74,28 +82,36 @@ README.md                  # File ini
 
 ## Dokumentasi
 
+### 📖 SUPABASE_SETUP.md (⭐ BACA INI DULU!)
+Panduan lengkap setup sistem dengan 11 bagian:
+1. Prasyarat
+2. Langkah setup Supabase
+3. **Membuat akun user (admin)** ← Paling penting!
+4. Daftar demo account
+5. Database tabel barang
+6. Cara jalankan aplikasi
+7. Testing scenarios
+8. Troubleshooting
+9. Dokumentasi resmi
+10. Summary & timeline
+11. Security tips
+
+**Mulai dari sini jika setup pertama kali!**
+
 ### DOKUMENTASI.md
 Dokumentasi lengkap tentang:
 - Struktur komponen dan cara menggunakannya
-- Service layer dan operasi database
+- Service layer (auth service + database service)
 - Model Barang dengan OOP
 - Best practice React
+- Authentication flow
 - Troubleshooting
 
 **Baca ini untuk memahami detail aplikasi**
 
-### SETUP_GUIDE.md
-Panduan step-by-step:
-- Setup Node.js & npm
-- Konfigurasi Supabase
-- Database setup & SQL
-- Menjalankan aplikasi
-- Testing fitur
-
-**Baca ini jika baru pertama kali setup**
-
 ### ALUR_DATA.md
 Penjelasan alur data dengan diagram:
+- Alur login & session management
 - Alur load data (READ)
 - Alur tambah (CREATE)
 - Alur edit (UPDATE)
@@ -111,10 +127,11 @@ Penjelasan alur data dengan diagram:
 | Layer | Technology | Kegunaan |
 |-------|-----------|----------|
 | Frontend UI | React 19 | Component-based UI |
-| Build Tool | Vite 8 | Fast development & build |
-| Styling | CSS3 | Modern styling |
-| Database | PostgreSQL | Data storage |
-| API | Supabase REST | Database operations |
+| Build Tool | Vite 5.0.0 | Fast development & build |
+| Styling | CSS3 | Modern responsive CSS |
+| **Authentication** | **Supabase Auth** | **Email/password login** |
+| Database | PostgreSQL | Data storage di Supabase |
+| API | Supabase REST API | Database & Auth operations |
 | Package Manager | NPM | Dependency management |
 
 ---
@@ -129,6 +146,7 @@ Dengan menggunakan project ini, Anda akan belajar:
 - Props dan component composition
 - Event handling
 - Conditional rendering
+- Form handling & validation
 
 ### React Patterns
 - State lifting
@@ -136,6 +154,14 @@ Dengan menggunakan project ini, Anda akan belajar:
 - Controlled components
 - useEffect for side effects
 - Custom data fetching
+- Protected routes
+
+### Authentication
+- Email/password authentication
+- Session management
+- Auth state subscription
+- Error handling
+- User feedback & loading states
 
 ### OOP Concepts
 - Class definition
@@ -149,16 +175,28 @@ Dengan menggunakan project ini, Anda akan belajar:
 - REST API calls
 - Error handling
 - Data transformation
+- Auth API vs Database API
 
 ### Database
 - CRUD operations
 - SQL queries
 - REST API endpoints
 - Data indexing
+- Row Level Security
 
 ---
 
 ## Fitur Detail
+
+### 0. Login System
+- Form email & password
+- Validasi input (email tidak kosong, password tidak kosong)
+- Error message jika login gagal
+- Success message saat login berhasil
+- Session persistence (tetap login setelah refresh)
+- Logout button di header
+- Demo account untuk testing
+- **Catatan**: Akun dibuat oleh admin via Supabase, tidak ada self-registration
 
 ### 1. Tambah Barang Baru
 - Form validation sebelum submit
@@ -250,7 +288,7 @@ Belajar React, Database, dan Full-stack development.
 **Solution**: Buat `.env.local` dengan copy dari `.env.local.example`
 
 ### Issue: Table not found
-**Solution**: Jalankan SQL query di Supabase SQL Editor (lihat SETUP_GUIDE.md)
+**Solution**: Lihat SUPABASE_SETUP.md bagian 5 tentang Database setup
 
 ### Issue: "Gagal mengambil data barang"
 **Solution**: 
@@ -258,35 +296,52 @@ Belajar React, Database, dan Full-stack development.
 - Check browser console (F12) untuk error detail
 - Verify table exists di Supabase
 
+### Issue: Login gagal - "Invalid credentials"
+**Solution**: 
+- Pastikan akun sudah dibuat di Supabase (lihat SUPABASE_SETUP.md bagian 3)
+- Periksa email dan password benar
+- Cek apakah user sudah konfirmasi email (jika diperlukan)
+
+### Issue: Login berhasil tapi tidak bisa lihat data
+**Solution**:
+- Pastikan table `barang` sudah dibuat (lihat SUPABASE_SETUP.md bagian 5)
+- Check Row Level Security policies di Supabase
+- Buka browser console untuk error detail
+
 ---
 
 ## Next Steps / Pengembangan
 
 Ide untuk extend aplikasi:
 
-1. **Authentication**
-   - Login/register user
-   - Per-user data isolation
-
-2. **Advanced Features**
+1. **Advanced Features**
    - Search & filter barang
-   - Export to CSV
-   - Batch import
-   - Price adjustment
+   - Export to CSV/Excel
+   - Batch import dari file
+   - Price adjustment history
+   - Supplier management
+
+2. **Access Control**
+   - Role-based access (admin/manager/staff)
+   - Per-user data isolation
+   - Audit log untuk track perubahan
 
 3. **Analytics**
    - Stock trend chart
    - Sales report
-   - Best sellers
+   - Best sellers analysis
+   - Inventory value graph
 
 4. **Performance**
-   - Pagination
-   - Caching
+   - Pagination untuk large datasets
+   - Caching strategy
    - Virtualized list
+   - Image optimization
 
 5. **UI/UX**
    - Dark mode
    - Theme customization
+   - Mobile-responsive improvement
    - Mobile app (React Native)
 
 ---
@@ -316,10 +371,10 @@ Created as a learning project for React + Supabase integration.
 ## Support
 
 Stuck? Check:
-1. SETUP_GUIDE.md - untuk setup issues
-2. DOKUMENTASI.md - untuk understanding
-3. ALUR_DATA.md - untuk how it works
-4. Browser console - untuk error details
+1. **SUPABASE_SETUP.md** - Untuk setup & authentication issues
+2. DOKUMENTASI.md - Untuk understanding aplikasi
+3. ALUR_DATA.md - Untuk how it works
+4. Browser console (F12) - Untuk error details
 
 ---
 
@@ -333,6 +388,17 @@ Built with:
 
 ---
 
-**Last Updated**: 22 April 2026
+**Last Updated**: 25 April 2026
+
+## 🔐 Authentication System
+
+Aplikasi menggunakan **Supabase Auth** untuk email/password login:
+
+- **No self-registration**: Akun user dibuat oleh admin via Supabase Dashboard
+- **Session persistence**: User tetap login setelah refresh browser
+- **Error handling**: Pesan error jelas jika login gagal
+- **Demo account**: Untuk testing (email: test@example.com, password: password123)
+
+Lihat **SUPABASE_SETUP.md** untuk panduan lengkap membuat akun user.
 
 Happy Coding!

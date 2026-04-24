@@ -18,29 +18,93 @@ html, body {
   background: #f9f9f9;
 }
 
+/* SPLASH SCREEN: Loading state saat check session */
+.splash-screen {
+  display: flex; /* Flexbox layout */
+  flex-direction: column; /* Vertical layout */
+  align-items: center; /* Center horizontally */
+  justify-content: center; /* Center vertically */
+  min-height: 100vh; /* Full viewport height */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradient background */
+  gap: 20px; /* Space between spinner & text */
+}
+
+.spinner {
+  width: 50px; /* Width */
+  height: 50px; /* Height */
+  border: 4px solid rgba(255, 255, 255, 0.3); /* Border */
+  border-top-color: white; /* Top border color (animated) */
+  border-radius: 50%; /* Circular shape */
+  animation: spin 1s linear infinite; /* Spin animation */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg); /* Rotate 360 degrees */
+  }
+}
+
+.splash-screen p {
+  color: white; /* White text */
+  font-size: 16px; /* Font size */
+  margin: 0; /* No margin */
+}
+
 /* Header Styling */
 .app-header {
-  background: #1e3a8a;
-  color: white;
-  padding: 32px 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #1e3a8a; /* Navy blue background */
+  color: white; /* White text */
+  padding: 32px 20px; /* Internal padding */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Drop shadow */
 }
 
 .header-content {
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: 1200px; /* Maximum width */
+  margin: 0 auto; /* Center horizontally */
+  display: flex; /* Flexbox layout */
+  justify-content: space-between; /* Space between title & actions */
+  align-items: center; /* Center vertically */
 }
 
 .header-content h1 {
-  margin: 0 0 8px 0;
-  font-size: 28px;
-  font-weight: 700;
+  margin: 0; /* No margin */
+  font-size: 28px; /* Font size */
+  font-weight: 700; /* Bold */
+  flex: 1; /* Take remaining space */
+}
+
+.header-actions {
+  display: flex; /* Flexbox layout */
+  gap: 20px; /* Space between items */
+  align-items: center; /* Center vertically */
+}
+
+.user-info {
+  font-size: 14px; /* Small font size */
+  opacity: 0.9; /* Semi-transparent */
+}
+
+.btn-logout {
+  padding: 10px 20px; /* Internal padding */
+  background-color: rgba(255, 255, 255, 0.2); /* Transparent white background */
+  color: white; /* White text */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Semi-transparent border */
+  border-radius: 6px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor */
+  font-size: 14px; /* Font size */
+  font-weight: 500; /* Medium bold */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+.btn-logout:hover {
+  background-color: rgba(255, 255, 255, 0.3); /* More opaque on hover */
+  border-color: rgba(255, 255, 255, 0.5); /* More visible border on hover */
 }
 
 .header-content p {
-  margin: 0;
-  opacity: 0.9;
-  font-size: 14px;
+  margin: 0; /* No margin */
+  opacity: 0.9; /* Semi-transparent */
+  font-size: 14px; /* Font size */
 }
 
 /* Main Content */

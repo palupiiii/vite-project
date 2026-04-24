@@ -1,0 +1,249 @@
+/* STYLING: Login Page */
+
+.login-container {
+  min-height: 100vh; /* Minimal height: full viewport height */
+  display: flex; /* Flexbox layout */
+  flex-direction: column; /* Layout vertikal: column */
+  justify-content: center; /* Center vertically */
+  align-items: center; /* Center horizontally */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradient background */
+  padding: 20px; /* Padding untuk mobile */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* LOGIN BOX: Container untuk form */
+.login-box {
+  background: white; /* White background */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); /* Drop shadow */
+  width: 100%; /* Full width (responsive) */
+  max-width: 400px; /* Maximum width: 400px */
+  padding: 40px; /* Internal padding */
+}
+
+/* LOGIN HEADER: Title section */
+.login-header {
+  text-align: center; /* Center text */
+  margin-bottom: 30px; /* Bottom margin */
+}
+
+.login-header h1 {
+  color: #1e3a8a; /* Navy blue color */
+  font-size: 28px; /* Font size */
+  font-weight: 600; /* Semi-bold */
+  margin: 0 0 10px 0; /* Margin: top right bottom left */
+  text-shadow: none; /* No text shadow */
+}
+
+.login-subtitle {
+  color: #666; /* Gray color */
+  font-size: 14px; /* Small font size */
+  margin: 0; /* No margin */
+}
+
+/* FORM SECTION: Form styling */
+.login-form {
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Vertical layout */
+  gap: 20px; /* Space between form groups */
+}
+
+/* FORM GROUP: Input container */
+.form-group {
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Vertical layout */
+  gap: 8px; /* Space between label & input */
+}
+
+.form-group label {
+  color: #333; /* Dark gray text */
+  font-weight: 500; /* Medium bold */
+  font-size: 14px; /* Small font size */
+}
+
+.form-group input {
+  padding: 12px; /* Internal padding */
+  border: 1px solid #ddd; /* Gray border */
+  border-radius: 6px; /* Rounded corners */
+  font-size: 14px; /* Font size */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+.form-group input:focus {
+  outline: none; /* Remove default outline */
+  border-color: #667eea; /* Change border color */
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); /* Add focus shadow */
+}
+
+.form-group input:disabled {
+  background-color: #f5f5f5; /* Disabled background */
+  cursor: not-allowed; /* Not allowed cursor */
+}
+
+/* LOGIN BUTTON */
+.btn-login {
+  padding: 12px; /* Internal padding */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradient background */
+  color: white; /* White text */
+  border: none; /* No border */
+  border-radius: 6px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  font-weight: 600; /* Bold */
+  cursor: pointer; /* Pointer cursor */
+  transition: all 0.3s ease; /* Smooth transition */
+  margin-top: 10px; /* Top margin */
+}
+
+.btn-login:hover:not(:disabled) {
+  transform: translateY(-2px); /* Move up on hover */
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); /* Add shadow on hover */
+}
+
+.btn-login:disabled {
+  opacity: 0.6; /* Fade when disabled */
+  cursor: not-allowed; /* Not allowed cursor */
+}
+
+/* ALERT MESSAGE */
+.alert {
+  padding: 12px 16px; /* Internal padding */
+  border-radius: 6px; /* Rounded corners */
+  display: flex; /* Flexbox */
+  gap: 12px; /* Space between icon & message */
+  align-items: center; /* Center vertically */
+  margin-bottom: 20px; /* Bottom margin */
+}
+
+.alert-error {
+  background-color: #fee; /* Light red background */
+  border: 1px solid #fcc; /* Red border */
+  color: #c33; /* Red text */
+}
+
+.alert-success {
+  background-color: #efe; /* Light green background */
+  border: 1px solid #cfc; /* Green border */
+  color: #3c3; /* Green text */
+}
+
+.alert-icon {
+  font-size: 18px; /* Icon size */
+  min-width: 20px; /* Minimum width */
+}
+
+.alert-message {
+  flex: 1; /* Take remaining space */
+  font-size: 14px; /* Font size */
+}
+
+.alert-close {
+  background: none; /* No background */
+  border: none; /* No border */
+  color: inherit; /* Inherit text color */
+  cursor: pointer; /* Pointer cursor */
+  font-size: 18px; /* Font size */
+  padding: 0; /* No padding */
+}
+
+/* DEMO SECTION: Demo account info */
+.demo-section {
+  margin: 20px 0; /* Top & bottom margin */
+  padding: 15px; /* Internal padding */
+  background-color: #f9f9f9; /* Light gray background */
+  border-radius: 6px; /* Rounded corners */
+  border-left: 3px solid #667eea; /* Left border accent */
+}
+
+.demo-label {
+  color: #666; /* Gray text */
+  font-size: 12px; /* Small font */
+  margin: 0 0 10px 0; /* Bottom margin */
+  font-weight: 500; /* Medium bold */
+}
+
+.btn-demo {
+  width: 100%; /* Full width */
+  padding: 10px; /* Internal padding */
+  background-color: #f0f0f0; /* Light gray background */
+  border: 1px solid #ddd; /* Gray border */
+  border-radius: 6px; /* Rounded corners */
+  color: #333; /* Dark text */
+  font-size: 14px; /* Font size */
+  cursor: pointer; /* Pointer cursor */
+  transition: all 0.3s ease; /* Smooth transition */
+  margin-bottom: 10px; /* Bottom margin */
+}
+
+.btn-demo:hover:not(:disabled) {
+  background-color: #e0e0e0; /* Darker background on hover */
+}
+
+.demo-info {
+  font-size: 11px; /* Very small font */
+  color: #999; /* Light gray text */
+  margin: 0; /* No margin */
+  word-break: break-all; /* Break long text */
+}
+
+/* REGISTER LINK: Switch to register page */
+.register-link {
+  text-align: center; /* Center text */
+  margin-top: 20px; /* Top margin */
+  padding-top: 20px; /* Top padding */
+  border-top: 1px solid #eee; /* Top border */
+}
+
+.register-link p {
+  color: #666; /* Gray text */
+  font-size: 14px; /* Font size */
+  margin: 0; /* No margin */
+}
+
+.link-button {
+  background: none; /* No background */
+  border: none; /* No border */
+  color: #667eea; /* Blue text */
+  text-decoration: none; /* No underline */
+  cursor: pointer; /* Pointer cursor */
+  font-weight: 600; /* Bold */
+  transition: color 0.3s ease; /* Smooth transition */
+  padding: 0; /* No padding */
+  font-size: 14px; /* Font size */
+}
+
+.link-button:hover {
+  color: #764ba2; /* Darker blue on hover */
+  text-decoration: underline; /* Underline on hover */
+}
+
+/* LOGIN FOOTER */
+.login-footer {
+  text-align: center; /* Center text */
+  margin-top: 40px; /* Top margin */
+  color: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+  font-size: 12px; /* Small font */
+}
+
+.login-footer p {
+  margin: 0; /* No margin */
+}
+
+/* RESPONSIVE: Mobile breakpoint */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 30px 20px; /* Reduce padding on mobile */
+    max-width: 100%; /* Full width on mobile */
+  }
+
+  .login-header h1 {
+    font-size: 24px; /* Smaller heading on mobile */
+  }
+
+  .form-group input {
+    font-size: 16px; /* Larger input for mobile (avoid zoom) */
+  }
+
+  .login-container {
+    padding: 10px; /* Reduce padding on mobile */
+  }
+}
