@@ -1,23 +1,37 @@
-import { useState } from 'react'; // Import React hooks untuk state
-import { loginUser } from '../services/authService'; // Import auth service
+import { useState } from 'react'; // Import React hooks untuk state management
+import { loginUser } from '../services/authService'; // Import auth service untuk login
 import './Login.css'; // Import styling untuk login page
 
-// REUSABLE COMPONENT: Login page dengan form email & password
-// Props dari parent (App.jsx):
-// - onLoginSuccess: callback dipanggil saat login berhasil
-export function Login({ onLoginSuccess }) {
-  // STATE: Penyimpanan data form login
-  const [email, setEmail] = useState(''); // Email user (untuk login)
-  const [password, setPassword] = useState(''); // Password user (untuk login)
-  const [error, setError] = useState(null); // Error message jika login gagal
-  const [isLoading, setIsLoading] = useState(false); // Loading state saat submit
-  const [successMessage, setSuccessMessage] = useState(null); // Success message
+// ============ REUSABLE COMPONENT: LOGIN PAGE ============
+// TUJUAN:
+// - Input form untuk email & password dari user
+// - Validasi input di client-side (tidak boleh kosong)
+// - Call Supabase Auth untuk authentikasi
+// - Pass user data ke parent (App.jsx) jika login berhasil
+//
+// PROPS dari parent (App.jsx):
+// - onLoginSuccess: Callback function dipanggil saat login berhasil
+//                   Pass user object dari Supabase Auth
+//
+// AUTHENTICATION FLOW:
+// 1. User submit form dengan email & password
+// 2. Client-side validation (email & password tidak kosong)
+// 3. Call loginUser() service → send request ke Supabase Auth
+// 4. Supabase verify email & password di database
+// 5. Jika valid → return user object + session token
+// 6. Jika invalid → return error message
+// 7. Pass user data ke parent onLoginSuccess callback
+// 8. Parent update auth state → trigger dashboard render
 
-  // DEMO CREDENTIALS: User bisa lihat credential yang tersedia untuk testing
-  const DEMO_ACCOUNT = {
-    email: 'test@example.com',
-    password: 'password123'
-  };
+export function Login({ onLoginSuccess }) {
+  // ============ FORM STATE: Menyimpan input user ============
+  const [email, setEmail] = useState(''); // Email input (controlled input)
+  const [password, setPassword] = useState(''); // Password input (controlled input)
+  
+  // ============ UI STATE: Error dan loading messages ============
+  const [error, setError] = useState(null); // Error message jika login gagal atau validasi error
+  const [isLoading, setIsLoading] = useState(false); // Loading state saat submit (disable button)
+  const [successMessage, setSuccessMessage] = useState(null); // Success message setelah login berhasil
 
   // FUNGSI 1: Handle submit form login
   const handleSubmit = async (e) => {
@@ -81,13 +95,6 @@ export function Login({ onLoginSuccess }) {
     setError(null); // Clear error saat user mulai ketik
   };
 
-  // FUNGSI 4: Handle klik tombol untuk demo login (for testing)
-  const handleDemoLogin = async () => {
-    setEmail(DEMO_ACCOUNT.email); // Auto-fill email
-    setPassword(DEMO_ACCOUNT.password); // Auto-fill password
-    // User tinggal klik submit setelah ini
-  };
-
   return (
     <div className="login-container">
       <div className="login-box">
@@ -100,7 +107,7 @@ export function Login({ onLoginSuccess }) {
         {/* ERROR MESSAGE: Tampilkan jika ada error */}
         {error && (
           <div className="alert alert-error">
-            <span className="alert-icon">❌</span>
+              <span className="alert-icon">Error</span>
             <span className="alert-message">{error}</span>
           </div>
         )}
@@ -108,7 +115,7 @@ export function Login({ onLoginSuccess }) {
         {/* SUCCESS MESSAGE: Tampilkan jika login berhasil */}
         {successMessage && (
           <div className="alert alert-success">
-            <span className="alert-icon">✓</span>
+              <span className="alert-icon">OK</span>
             <span className="alert-message">{successMessage}</span>
           </div>
         )}
@@ -154,20 +161,6 @@ export function Login({ onLoginSuccess }) {
             {isLoading ? 'Sedang login...' : 'Login'} {/* Show loading text atau button text */}
           </button>
         </form>
-
-        {/* DEMO SECTION: Untuk testing purpose */}
-        <div className="demo-section">
-          <p className="demo-label">Demo - Klik tombol di bawah untuk auto-fill:</p>
-          <button
-            type="button"
-            className="btn btn-demo"
-            onClick={handleDemoLogin}
-            disabled={isLoading}
-          >
-            🔧 Auto-Fill Demo Account
-          </button>
-          <p className="demo-info">Email: {DEMO_ACCOUNT.email} | Password: {DEMO_ACCOUNT.password}</p>
-        </div>
       </div>
 
       {/* FOOTER: Informasi tambahan */}

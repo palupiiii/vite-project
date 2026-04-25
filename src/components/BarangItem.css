@@ -114,6 +114,16 @@
   box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
 }
 
+.btn-detail {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-detail:hover:not(:disabled) {
+  background-color: #138496;
+  box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+}
+
 .btn-delete {
   background-color: #f44336;
   color: white;
@@ -122,6 +132,32 @@
 .btn-delete:hover:not(:disabled) {
   background-color: #da190b;
   box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+}
+
+/* TIMESTAMP SECTION: Tampilkan waktu dibuat dan diubah */
+.barang-timestamps {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0; /* Separator antara info & timestamp */
+}
+
+.timestamp-item {
+  display: flex;
+  gap: 8px;
+  font-size: 12px; /* Lebih kecil dari detail-item */
+}
+
+.timestamp-label {
+  color: #999; /* Gray color untuk label timestamp */
+  font-weight: 500;
+}
+
+.timestamp-value {
+  color: #555; /* Slightly darker gray untuk nilai timestamp */
+  font-weight: 400;
 }
 
 @media (max-width: 768px) {

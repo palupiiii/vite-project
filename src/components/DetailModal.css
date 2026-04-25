@@ -1,0 +1,262 @@
+/* MODAL STYLING: Tampilan modal dialog untuk detail produk */
+
+/* OVERLAY: Background gelap saat modal terbuka */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+/* MODAL CONTENT: Kotak dialog utama */
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+}
+
+/* ANIMASI: Slide up saat modal muncul */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MODAL HEADER: Judul + Close button */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #f5f5f5;
+  border-radius: 8px 8px 0 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* CLOSE BUTTON: Tombol X untuk tutup modal */
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+/* MODAL BODY: Konten utama modal */
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* DETAIL SECTION: Grup informasi */
+.detail-section {
+  margin-bottom: 24px;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+/* SECTION TITLE: Judul setiap section */
+.section-title {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+/* DETAIL GROUP: Container untuk detail rows */
+.detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* DETAIL ROW: Satu baris detail */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-row.full-width {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+/* DETAIL LABEL: Label di sebelah kiri */
+.detail-label {
+  color: #666;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 140px;
+}
+
+.detail-row.full-width .detail-label {
+  min-width: auto;
+}
+
+/* DETAIL VALUE: Nilai di sebelah kanan */
+.detail-value {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.detail-row.full-width .detail-value {
+  text-align: left;
+  width: 100%;
+  padding: 8px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+/* PRICE VALUE: Styling khusus untuk harga */
+.detail-value.price {
+  color: #27ae60;
+  font-weight: 600;
+}
+
+/* MONO VALUE: Styling khusus untuk ID (monospace) */
+.detail-value.mono {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #666;
+  word-break: break-all;
+}
+
+/* STOCK STATUS: Badge untuk status stok */
+.stock-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.stock-status.available {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.stock-status.empty {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* MODAL FOOTER: Tombol action */
+.modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  background-color: #f5f5f5;
+  border-radius: 0 0 8px 8px;
+}
+
+/* CLOSE MODAL BUTTON */
+.btn-close-modal {
+  padding: 10px 20px;
+  background-color: #666;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-close-modal:hover {
+  background-color: #555;
+}
+
+.btn-close-modal:active {
+  background-color: #444;
+}
+
+/* RESPONSIVE: Untuk layar mobile */
+@media (max-width: 640px) {
+  .modal-content {
+    max-height: 90vh;
+    width: 95%;
+  }
+
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+
+  .detail-label {
+    min-width: auto;
+  }
+}
